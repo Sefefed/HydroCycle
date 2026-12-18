@@ -50,6 +50,27 @@ Backend tests will be added in later phases.
 
 Backend values are in `backend/.env.example`. Frontend values are in `frontend/.env.example`. Secrets belong only in `backend/.env`; never place secrets in frontend code or commit them.
 
+## Quick telemetry check
+
+With the backend running:
+
+```powershell
+$body = @{
+  deviceId = 'IETP-G74-ESP32'
+  flowRate = 18.5
+  pressure = 0.42
+  flowSensorOk = $true
+  pressureSensorOk = $true
+} | ConvertTo-Json
+
+Invoke-RestMethod -Uri 'http://localhost:5000/api/telemetry' -Method Post `
+  -Headers @{ 'x-api-key' = 'dev-device-key-placeholder' } `
+  -ContentType 'application/json' -Body $body
+
+Invoke-RestMethod -Uri 'http://localhost:5000/api/telemetry/latest'
+Invoke-RestMethod -Uri 'http://localhost:5000/api/system/status'
+```
+
 ## ESP32 integration
 
 ESP32 firmware is outside this software scope. Follow `docs/ESP32_CONTRACT.md` and `docs/API_CONTRACT.md`.

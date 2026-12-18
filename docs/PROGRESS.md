@@ -48,3 +48,47 @@
 - Electrical team: YF-S201 pulses per litre.
 - Electrical team: disconnected-sensor detection.
 - Civil team: fitting coefficients and local PVC dimensions.
+
+## Phase 2 - Backend Telemetry Pipeline
+
+**Date:** 2026-12-18
+
+**Done**
+- Added Mongoose telemetry schema with receivedAt indexing and 30-day TTL.
+- Added in-memory ring buffer and optional MongoDB telemetry store implementations.
+- Added constant-time device API-key authentication and telemetry rate limiting.
+- Added pure telemetry validation for device ID, sensor values, flags, and optional fields.
+- Added latest, history, system status, and telemetry POST controller behavior.
+- Added Socket.IO latest/status connection behavior and live telemetry/status broadcasts.
+- Added device offline monitor with configurable timeout and injected-clock support.
+- Added unit and Supertest integration coverage.
+
+**Files created or changed**
+- `backend/src/models/Telemetry.js`
+- `backend/src/services/telemetryStore.js`
+- `backend/src/middleware/deviceAuth.js`
+- `backend/src/utils/validateTelemetry.js`
+- `backend/src/controllers/telemetryController.js`
+- `backend/src/routes/telemetryRoutes.js`
+- `backend/src/services/deviceMonitor.js`
+- `backend/src/sockets/telemetrySocket.js`
+- `backend/src/server.js`
+- `backend/tests/unit/validateTelemetry.test.js`
+- `backend/tests/integration/telemetry.test.js`
+- `backend/package.json`
+
+**Verification**
+- `cd backend && npm test`: 12 tests passed.
+- Live server logged: in-memory ring buffer active.
+- Valid POST `201`, reading appeared in `/latest` and `/history`.
+- Negative flow POST returned `400` with a field-named error.
+- `/api/system/status` reported device online after a valid reading.
+- Frontend regression: 2 tests passed.
+- Frontend regression build: 23 modules transformed and build completed.
+
+**Open issues**
+- MongoDB integration is implemented but not exercised because `MONGODB_URI` is empty.
+- Socket.IO browser-client integration remains for Phase 4.
+
+**TODO-CONFIRM**
+- No new assumptions introduced.
