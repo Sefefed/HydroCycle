@@ -1,0 +1,28 @@
+:root {
+  --color-primary: #12355B;
+  --color-accent: #0E7C86;
+  --color-bg: #F5F8FB;
+  --color-surface: #FFFFFF;
+  --color-border: #D9E2EC;
+  --color-text: #1F2933;
+  --color-text-muted: #52606D;
+  --status-normal: #1B8A5A; --status-normal-bg: #E3F6EC;
+  --status-low: #C62828; --status-low-bg: #FDE8E8;
+  --status-fault: #6B3FA0; --status-fault-bg: #F0E8FA;
+  --status-offline: #616E7C; --status-offline-bg: #EDF0F3;
+  --status-warning: #B7791F; --status-warning-bg: #FFF4D6;
+  --chart-flow: #0E7C86;
+  --chart-pressure: #12355B;
+  --chart-threshold: #C62828;
+  --chart-grid: #E4EAF0;
+  --radius-card: 14px;
+  --radius-control: 10px;
+  --shadow-card: 0 1px 2px rgba(18,53,91,.06), 0 4px 14px rgba(18,53,91,.06);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
