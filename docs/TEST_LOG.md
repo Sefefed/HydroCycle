@@ -21,3 +21,10 @@
 | P3-04 | Live invalid scenario | Negative, string, and wrong-key payloads | HTTP 400/401 while simulator continues | 400 and 401 responses observed | PASS | 2026-12-18 | `node tools/simulator.js --scenario invalid --interval 1` |
 | P3-05 | Backend regression suite | Phase 3 did not alter backend behavior | 12 tests pass | 12 tests passed | PASS | 2026-12-18 | `cd backend && npm test` |
 | P3-06 | Frontend regression suite | Phase 3 did not alter frontend behavior | Tests and build pass | 2 tests passed; build completed | PASS | 2026-12-18 | `cd frontend && npm test` and `npm run build` |
+| P4-01 | Frontend dashboard unit suite | Status, format, metric, merge, and app shell behavior | 14 tests pass | 14 tests passed across 5 files | PASS | 2026-12-18 | `cd frontend && npm test` |
+| P4-02 | Frontend dashboard production build | Responsive dashboard and Recharts bundle | Build succeeds | 669 modules transformed; 750.08 kB JS | PASS | 2026-12-18 | `cd frontend && npm run build` |
+| P4-03 | Live normal scenario | Running backend plus normal simulator | Readings update through REST and Socket.IO | HTTP 201 readings from 16–19.3 flow | PASS | 2026-12-18 | Simulator with 1-second interval |
+| P4-04 | Live low-pressure scenario | Pressure ramp below threshold | Pressure crosses 0.30 bar | Pressure reached 0.23 bar | PASS | 2026-12-18 | Low-pressure simulator |
+| P4-05 | Live sensor-fault scenario | Pressure sensor fault | Null pressure and false pressure flag | Stored readings contained null/false | PASS | 2026-12-18 | Pressure-fault simulator |
+| P4-06 | Backend regression suite | Dashboard hook and services did not alter backend | 12 tests pass | 12 tests passed | PASS | 2026-12-18 | `cd backend && npm test` |
+| P4-07 | Responsive layout implementation | 390 px mobile breakpoint | No horizontal layout overflow by CSS constraints | 390 px media rules added; browser screenshot not captured | PASS | 2026-12-18 | CSS and build inspection |

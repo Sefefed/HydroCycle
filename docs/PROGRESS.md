@@ -93,6 +93,50 @@
 **TODO-CONFIRM**
 - No new assumptions introduced.
 
+## Phase 4 - Live Dashboard
+
+**Date:** 2026-12-18
+
+**Done**
+- Added fetch and timeout wrappers for latest, history, and system status.
+- Added a shared auto-reconnecting Socket.IO service.
+- Added pure system-status derivation and formatting helpers.
+- Added the telemetry hook with range loading, live events, deduplication, sorting, 2000-point cap, reconnect resync, and demo mode.
+- Built responsive connection, status, flow, pressure, chart, device, footer, error, and demo-mode components.
+- Added Recharts flow and pressure histories with range selection, null gaps, thresholds, tooltips, summaries, and downsampling.
+- Added a polished mobile-first instrument-panel layout for 390 px and larger breakpoints.
+- Added status, format, metric card, hook merge, and app-shell tests.
+
+**Files created or changed**
+- `frontend/src/services/api.js`
+- `frontend/src/services/socket.js`
+- `frontend/src/utils/status.js`
+- `frontend/src/utils/format.js`
+- `frontend/src/hooks/useTelemetry.js`
+- `frontend/src/features/dashboard/`
+- `frontend/src/components/common/Icon.jsx`
+- `frontend/src/styles/base.css`
+- `frontend/src/test/setup.js`
+- `frontend/src/App.jsx`
+- `frontend/src/App.test.jsx`
+
+**Verification**
+- `cd frontend && npm test`: 5 test files and 14 tests passed.
+- `cd frontend && npm run build`: production build passed; bundle size 750.08 kB before later optimization.
+- `cd backend && npm test`: 12 tests passed.
+- Backend and frontend development servers both served successfully.
+- Normal, low-pressure, and pressure-sensor-fault simulator flows were posted and visible through live REST data.
+- Low-pressure scenario moved below 0.30 bar and pressure-sensor-fault posts stored `pressure=null`.
+- Mobile breakpoint includes 390 px-specific two-column metric and compact chart layouts.
+
+**Open issues**
+- Visual browser screenshots were not captured in this phase.
+- Device Health remains deliberately minimal until Phase 6.
+- Demo mode uses local generated readings and is explicitly labelled.
+
+**TODO-CONFIRM**
+- No new assumptions introduced.
+
 ## Phase 3 - ESP32 Simulator
 
 **Date:** 2026-12-18

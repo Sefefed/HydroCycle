@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import App from './App.jsx'
 
 describe('App shell', () => {
-  it('renders dashboard navigation', () => {
+  it('renders dashboard navigation and live readings', () => {
     render(
       <MemoryRouter initialEntries={['/']}>
         <App />
@@ -12,7 +12,7 @@ describe('App shell', () => {
     )
 
     expect(screen.getByText('Hydro-Cycling Monitor')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Live Dashboard' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Live readings' })).toBeInTheDocument()
   })
 
   it('renders the 404 page for unknown routes', () => {

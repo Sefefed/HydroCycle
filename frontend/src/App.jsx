@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import DashboardPage from './features/dashboard/pages/DashboardPage.jsx'
 import './styles/base.css'
 
 function DropLogo() {
@@ -39,39 +40,17 @@ function PageTitle() {
 }
 
 function DashboardPlaceholder() {
-  return (
-    <main className="content">
-      <Card title="Live Dashboard">
-        <EmptyState title="Dashboard is ready for implementation" />
-      </Card>
-    </main>
-  )
+  return <DashboardPage />
 }
 
 function CalculatorPlaceholder() {
   return (
     <main className="content">
-      <Card title="Hydraulic Pipe-Sizing Calculator">
-        <EmptyState title="Calculator is ready for implementation" />
-      </Card>
+      <section className="card">
+        <h1>Hydraulic Pipe-Sizing Calculator</h1>
+        <p>The calculator will be available in a later phase.</p>
+      </section>
     </main>
-  )
-}
-
-function Card({ title, children }) {
-  return (
-    <section className="card">
-      {title && <h1 className="card__title">{title}</h1>}
-      {children}
-    </section>
-  )
-}
-
-function EmptyState({ title }) {
-  return (
-    <div className="empty-state">
-      <p>{title}</p>
-    </div>
   )
 }
 
