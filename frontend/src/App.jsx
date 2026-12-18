@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import DashboardPage from './features/dashboard/pages/DashboardPage.jsx'
 import './styles/base.css'
+
+const DashboardPage = lazy(() => import('./features/dashboard/pages/DashboardPage.jsx'))
+const CalculatorPage = lazy(() => import('./features/calculator/pages/CalculatorPage.jsx'))
 
 function DropLogo() {
   return (
@@ -43,13 +45,10 @@ function DashboardPlaceholder() {
   return <DashboardPage />
 }
 
-function CalculatorPlaceholder() {
+function PageLoading() {
   return (
-    <main className="content">
-      <section className="card">
-        <h1>Hydraulic Pipe-Sizing Calculator</h1>
-        <p>The calculator will be available in a later phase.</p>
-      </section>
+    <main className="content" aria-busy="true">
+      <div className="card"><div className="skeleton" /></div>
     </main>
   )
 }
@@ -71,12 +70,14 @@ export default function App() {
     <>
       <PageTitle />
       <AppHeader />
-      <Routes>
-        <Route path="/" element={<DashboardPlaceholder />} />
-        <Route path="/calculator" element={<CalculatorPlaceholder />} />
-        <Route path="/dashboard" element={<Navigate to="/" replace />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={<PageLoading />}>
+        <Routes>
+          <Route path="/" element={<DashboardPlaceholder />} />
+          <Route path="/calculator" element={<CalculatorPage />} />
+          <Route path="/dashboard" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </>
   )
 }

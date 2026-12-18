@@ -170,3 +170,47 @@
 
 **TODO-CONFIRM**
 - No new assumptions introduced.
+
+## Phase 5 - Pipe-Sizing Calculator
+
+**Date:** 2026-12-18
+
+**Done**
+- Added a pure hydraulic calculation module with input validation, unit conversions, standard-size selection, Darcy-Weisbach and minor losses, Reynolds/friction calculations, warnings, and calculation steps.
+- Added the configurable illustrative PVC size table and hydraulic constants.
+- Built a responsive calculator with a permanent preliminary-estimate notice, accessible inputs/errors, stream-depth extension note, recommendations, comparison table, warnings, calculation accordion, copy/print actions, and mobile sticky Calculate button.
+- Added an independent hand-check and worked-example tests, calculation behavior tests, and calculator UI coverage.
+- Added hydraulic calculation documentation; print styling includes the expanded advanced inputs and calculation steps.
+
+**Files created or changed**
+- `frontend/src/utils/hydraulicConstants.js`
+- `frontend/src/utils/pvcSizes.js`
+- `frontend/src/utils/hydraulicCalculations.js`
+- `frontend/src/utils/hydraulicCalculations.test.js`
+- `frontend/src/features/calculator/pages/CalculatorPage.jsx`
+- `frontend/src/features/calculator/pages/CalculatorPage.test.jsx`
+- `frontend/src/App.jsx`
+- `frontend/src/App.test.jsx`
+- `frontend/src/styles/base.css`
+- `frontend/src/test/setup.js`
+- `docs/hydraulic-calculations.md`
+- `README.md`
+- `docs/PROGRESS.md`
+- `docs/TEST_LOG.md`
+
+**Verification**
+- `cd frontend && npm test`: 29 tests passed across 7 files.
+- `cd frontend && npm run build`: production build passed; 674 modules transformed. Largest route chunk was 488.36 kB (138.17 kB gzip).
+- `cd backend && npm test`: 12 tests passed.
+- `npm test` at repository root: 5 simulator tests passed.
+- Browser calculator run with defaults recommended 32 mm PVC (26.0 mm ID), 0.63 m/s, 5.42 m total head, and 0.53 bar.
+- At a 390 px viewport, the mobile Calculate button was visible and document/body width stayed within the 390 px viewport (375 px content width); no horizontal overflow.
+- Print media styles expose both calculation steps and advanced inputs even when their disclosure sections are collapsed on screen.
+
+**Open issues**
+- Hydraulic recommendations remain preliminary and require Civil Engineering and local supplier validation.
+
+**TODO-CONFIRM**
+- Civil Engineering: confirm fitting loss coefficients (elbows K=0.9, valves K=0.2, tees K=1.8).
+- Local supplier/Civil Engineering: confirm each illustrative PVC row against catalogue and pressure class: 20 mm OD / 16.2 mm ID; 25 / 20.4; 32 / 26.0; 40 / 32.6; 50 / 40.8; 63 / 51.4; 75 / 61.4; 90 / 73.6.
+- Civil Engineering: define whether and how stream depth affects the pump model; it is recorded only and is not included in the formula.

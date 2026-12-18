@@ -28,3 +28,9 @@
 | P4-05 | Live sensor-fault scenario | Pressure sensor fault | Null pressure and false pressure flag | Stored readings contained null/false | PASS | 2026-12-18 | Pressure-fault simulator |
 | P4-06 | Backend regression suite | Dashboard hook and services did not alter backend | 12 tests pass | 12 tests passed | PASS | 2026-12-18 | `cd backend && npm test` |
 | P4-07 | Responsive layout implementation | 390 px mobile breakpoint | No horizontal layout overflow by CSS constraints | 390 px media rules added; browser screenshot not captured | PASS | 2026-12-18 | CSS and build inspection |
+| P5-01 | Frontend test suite | Hydraulic calculations, calculator UI, dashboard regressions | All tests pass | 29 tests passed across 7 files | PASS | 2026-12-18 | `cd frontend && npm test` |
+| P5-02 | Frontend production build | Calculator and lazy-loaded dashboard routes | Build succeeds | 674 modules transformed; largest route chunk 488.36 kB (138.17 kB gzip) | PASS | 2026-12-18 | `cd frontend && npm run build` |
+| P5-03 | Backend regression suite | Calculator changes do not affect backend | All tests pass | 12 tests passed | PASS | 2026-12-18 | `cd backend && npm test` |
+| P5-04 | Simulator regression suite | Calculator changes do not affect simulator | All tests pass | 5 tests passed | PASS | 2026-12-18 | `npm test` |
+| P5-05 | Worked calculator example | Q=20 L/min, target velocity=1 m/s, static head=5 m, pipe length=20 m | 32 mm PVC recommendation and expected hydraulic values | 32 mm / 26.0 mm ID; V=0.63 m/s; Htotal=5.42 m; pressure=0.53 bar | PASS | 2026-12-18 | Calculator browser run and independent unit-test hand check |
+| P5-06 | Mobile calculator layout | 390 px browser viewport with results shown | Sticky Calculate visible; no page horizontal overflow | Button visible; 375 px document/body content width within 390 px viewport | PASS | 2026-12-18 | Browser viewport measurement |

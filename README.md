@@ -98,4 +98,4 @@ Environment variables `BACKEND_URL`, `DEVICE_API_KEY`, `DEVICE_ID`, and `SIMULAT
 
 ## Status
 
-Phase 4 provides the responsive live dashboard and ESP32 telemetry simulator. The hydraulic calculator is implemented in a later phase.
+Phases 3, 4, and 5 provide the ESP32 telemetry simulator, responsive live dashboard, and preliminary hydraulic calculator, respectively.
