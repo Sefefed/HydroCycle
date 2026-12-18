@@ -92,3 +92,37 @@
 
 **TODO-CONFIRM**
 - No new assumptions introduced.
+
+## Phase 3 - ESP32 Simulator
+
+**Date:** 2026-12-18
+
+**Done**
+- Added a dependency-free Node ESP32 telemetry simulator.
+- Added normal, low-pressure, flapping, both sensor-fault, offline, and invalid scenarios.
+- Added CLI and environment configuration for backend URL, API key, device ID, and interval.
+- Added root npm scripts for all six simulator modes.
+- Added simulator unit tests for normal ranges, fault payloads, low pressure, and invalid variants.
+- Documented simulator commands and CLI overrides in README.
+
+**Files created or changed**
+- `tools/simulator.js`
+- `tools/simulator.test.js`
+- `package.json`
+- `README.md`
+
+**Verification**
+- `npm test`: 5 simulator tests passed.
+- Backend suite: 12 tests passed.
+- Frontend regression suite: 2 tests passed.
+- Frontend build passed.
+- Live normal simulator sent HTTP 201 readings and `/latest` changed across calls.
+- Live pressure-sensor-fault simulator sent HTTP 201 readings with `pressure=null` and `pressureSensorOk=false`.
+- Live invalid simulator produced HTTP 400 and HTTP 401 responses while continuing to run.
+- Fault readings appeared in `/history` with null pressure and false pressure flag.
+
+**Open issues**
+- The offline scenario was unit/design checked but not held through a full 60-second live cycle during Phase 3 verification.
+
+**TODO-CONFIRM**
+- No new assumptions introduced.

@@ -75,6 +75,27 @@ Invoke-RestMethod -Uri 'http://localhost:5000/api/system/status'
 
 ESP32 firmware is outside this software scope. Follow `docs/ESP32_CONTRACT.md` and `docs/API_CONTRACT.md`.
 
+## Simulator
+
+Start the backend, then run one scenario from the repository root:
+
+```powershell
+npm run sim:normal
+npm run sim:low
+npm run sim:flap
+npm run sim:fault
+npm run sim:offline
+npm run sim:invalid
+```
+
+Available overrides:
+
+```powershell
+node tools/simulator.js --scenario normal --interval 5 --backend http://localhost:5000 --key dev-device-key-placeholder --device IETP-G74-ESP32
+```
+
+Environment variables `BACKEND_URL`, `DEVICE_API_KEY`, `DEVICE_ID`, and `SIMULATOR_INTERVAL` are also supported.
+
 ## Status
 
-Phase 1 provides repository scaffolding and application-shell placeholders. Telemetry, the simulator, the live dashboard, and the hydraulic calculator are implemented in later phases.
+Phase 3 provides the ESP32 telemetry simulator. The live dashboard and hydraulic calculator are implemented in later phases.

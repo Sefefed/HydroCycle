@@ -15,3 +15,9 @@
 | P2-06 | Live device status | Valid reading within timeout | Device online | `deviceOnline:true` | PASS | 2026-12-18 | `GET http://localhost:5000/api/system/status` |
 | P2-07 | Frontend regression tests | Phase 2 did not alter frontend behavior | 2 tests pass | 2 tests passed | PASS | 2026-12-18 | `cd frontend && npm test` |
 | P2-08 | Frontend regression build | Phase 2 did not alter frontend behavior | Build succeeds | 23 modules transformed | PASS | 2026-12-18 | `cd frontend && npm run build` |
+| P3-01 | Simulator unit suite | Normal, fault, low-pressure, and invalid payload generation | 5 tests pass | 5 tests passed | PASS | 2026-12-18 | `npm test` |
+| P3-02 | Live normal scenario | 1-second simulator against running backend | Continuous HTTP 201 and changing latest reading | 201 responses; latest timestamps and flow changed | PASS | 2026-12-18 | `node tools/simulator.js --scenario normal --interval 1` |
+| P3-03 | Live pressure sensor fault | Pressure fault against running backend | HTTP 201 with null pressure and false flag | `pressure:null`, `pressureSensorOk:false` | PASS | 2026-12-18 | `node tools/simulator.js --scenario pressure-sensor-fault --interval 1` |
+| P3-04 | Live invalid scenario | Negative, string, and wrong-key payloads | HTTP 400/401 while simulator continues | 400 and 401 responses observed | PASS | 2026-12-18 | `node tools/simulator.js --scenario invalid --interval 1` |
+| P3-05 | Backend regression suite | Phase 3 did not alter backend behavior | 12 tests pass | 12 tests passed | PASS | 2026-12-18 | `cd backend && npm test` |
+| P3-06 | Frontend regression suite | Phase 3 did not alter frontend behavior | Tests and build pass | 2 tests passed; build completed | PASS | 2026-12-18 | `cd frontend && npm test` and `npm run build` |

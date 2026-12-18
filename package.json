@@ -1,0 +1,14 @@
+{
+  "name": "hydrocycle",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tools/simulator.test.js",
+    "sim:normal": "node tools/simulator.js --scenario normal",
+    "sim:low": "node tools/simulator.js --scenario low-pressure",
+    "sim:flap": "node tools/simulator.js --scenario flapping",
+    "sim:fault": "node tools/simulator.js --scenario pressure-sensor-fault",
+    "sim:offline": "node tools/simulator.js --scenario offline",
+    "sim:invalid": "node tools/simulator.js --scenario invalid"
+  }
+}
