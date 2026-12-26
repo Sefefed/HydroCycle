@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { axe } from 'jest-axe'
 import CalculatorPage from './CalculatorPage.jsx'
 
 describe('CalculatorPage', () => {
@@ -43,5 +44,11 @@ describe('CalculatorPage', () => {
     fireEvent.submit(document.getElementById('calculator-form'))
 
     expect(screen.getByText(/Pipe length exceeds 500 m/i)).toBeInTheDocument()
+  })
+
+  it('has no serious accessibility violations on the calculator page', async () => {
+    const { container } = render(<CalculatorPage />)
+
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

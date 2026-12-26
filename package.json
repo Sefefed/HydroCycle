@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tools/simulator.test.js",
+    "test": "npm run test:sim && npm --prefix backend test && npm --prefix frontend test && npm run smoke",
+    "test:sim": "node --test tools/simulator.test.js",
+    "smoke": "node tools/smoke.js",
     "sim:normal": "node tools/simulator.js --scenario normal",
     "sim:low": "node tools/simulator.js --scenario low-pressure",
     "sim:flap": "node tools/simulator.js --scenario flapping",

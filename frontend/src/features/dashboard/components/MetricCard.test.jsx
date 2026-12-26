@@ -31,4 +31,20 @@ describe('MetricCard', () => {
     )
     expect(screen.getByText('0.42')).toBeInTheDocument()
   })
+
+  it('renders a dash rather than zero before the first reading', () => {
+    render(
+      <MetricCard
+        kind="flow"
+        title="Water flow rate"
+        reading={null}
+        history={[]}
+        status={{ deviceOnline: false }}
+        loading={false}
+      />,
+    )
+
+    expect(screen.getByText('—')).toBeInTheDocument()
+    expect(screen.queryByText('0.0')).not.toBeInTheDocument()
+  })
 })
