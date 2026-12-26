@@ -1,10 +1,9 @@
 import crypto from 'node:crypto'
 
 export function constantTimeEqual(left, right) {
-  const leftBuffer = Buffer.from(String(left))
-  const rightBuffer = Buffer.from(String(right))
-  if (leftBuffer.length !== rightBuffer.length) return false
-  return crypto.timingSafeEqual(leftBuffer, rightBuffer)
+  const leftDigest = crypto.createHash('sha256').update(String(left ?? '')).digest()
+  const rightDigest = crypto.createHash('sha256').update(String(right ?? '')).digest()
+  return crypto.timingSafeEqual(leftDigest, rightDigest)
 }
 
 export function deviceAuth(expectedKey) {

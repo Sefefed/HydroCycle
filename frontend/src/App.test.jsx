@@ -24,4 +24,15 @@ describe('App shell', () => {
 
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
   })
+
+  it('keeps developer diagnostics out of navigation and routes it through the page loader', () => {
+    render(
+      <MemoryRouter initialEntries={['/dev']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    expect(screen.queryByRole('link', { name: 'Developer diagnostics' })).not.toBeInTheDocument()
+    expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true')
+  })
 })

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "node --test",
+    "test": "node --import ./tests/testEnv.js --test",
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
   },

@@ -8,6 +8,9 @@ const telemetrySchema = new mongoose.Schema({
   pressureSensorOk: { type: Boolean, required: true },
   uptimeSec: Number,
   wifiRssi: Number,
+  rawFlowPulses: Number,
+  rawFlowIntervalSec: Number,
+  rawPressureVoltage: Number,
   deviceTime: Date,
   receivedAt: { type: Date, required: true, index: true },
 }, { versionKey: false })

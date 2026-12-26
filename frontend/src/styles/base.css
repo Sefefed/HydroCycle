@@ -378,6 +378,43 @@ a { color: var(--color-accent); }
 .error-state h2 { margin: 0; font-size: 16px; }
 .error-state p { margin: 2px 0 0; color: var(--color-text-muted); font-size: 13px; }
 .error-state .button { border: 0; cursor: pointer; }
+.rssi-health-row dd { display: grid; gap: 5px; }
+.rssi-sparkline { width: 100%; max-width: 220px; height: 32px; overflow: visible; }
+.rssi-sparkline polyline { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.developer-page {
+  min-height: calc(100vh - 72px);
+  background:
+    radial-gradient(ellipse at 92% 6%, rgba(14,124,134,.07), transparent 25rem),
+    var(--color-bg);
+}
+.developer-shell { max-width: 1100px; margin: 0 auto; padding: 32px 24px 56px; }
+.developer-heading { margin-bottom: 20px; }
+.developer-heading h1 { margin: 5px 0; color: var(--color-primary); font-size: 30px; }
+.developer-heading p { max-width: 720px; margin: 0; color: var(--color-text-muted); }
+.developer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.developer-card { min-width: 0; padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); box-shadow: var(--shadow-card); }
+.developer-grid .developer-card { display: grid; gap: 8px; }
+.developer-grid .developer-card > span { color: var(--color-text-muted); font-size: 13px; }
+.developer-grid .developer-card strong { color: var(--color-primary); }
+.developer-grid .developer-card strong.is-connected { color: var(--status-normal); }
+.developer-grid .developer-card strong.is-disconnected { color: var(--status-offline); }
+.raw-log-card h2 { margin: 0 0 14px; color: var(--color-primary); font-size: 18px; }
+.developer-auth-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 14px; max-width: 720px; }
+.developer-auth-form label { grid-column: 1 / -1; color: var(--color-text); font-size: 13px; font-weight: 750; }
+.developer-auth-form input { width: 100%; min-height: 44px; padding: 9px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-control); }
+.developer-auth-form input:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.developer-auth-form .button { min-height: 44px; border: 0; cursor: pointer; }
+.developer-caption { color: var(--color-text-muted); font-size: 13px; }
+.developer-error { color: var(--status-low); font-size: 13px; }
+.raw-log-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+.raw-log-list li { min-width: 0; padding: 12px; border: 1px solid var(--color-border); border-radius: 10px; background: #F8FAFC; }
+.raw-log-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--color-text-muted); font-size: 12px; }
+.raw-log-outcome { color: var(--status-normal); text-transform: uppercase; }
+.raw-log-outcome.is-rejected { color: var(--status-low); }
+.raw-log-outcome.is-duplicate { color: var(--status-warning); }
+.raw-log-list p { color: var(--status-low); font-size: 12px; }
+.raw-log-list pre { max-height: 260px; overflow: auto; margin: 8px 0 0; padding: 10px; border-radius: 7px; background: #EDF2F6; color: var(--color-text); font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 @media (max-width: 1023px) {
   .connection-bar { grid-template-columns: 1fr 1fr; }
@@ -431,6 +468,12 @@ a { color: var(--color-accent); }
   .error-state { grid-template-columns: auto 1fr; }
   .error-state .button { grid-column: 1 / -1; width: 100%; }
   .simulated-badge { top: 8px; }
+  .developer-shell { padding: 22px 16px 40px; }
+  .developer-heading h1 { font-size: 25px; }
+  .developer-grid { grid-template-columns: 1fr; gap: 10px; }
+  .developer-auth-form { grid-template-columns: 1fr; }
+  .developer-auth-form label { grid-column: auto; }
+  .raw-log-meta { align-items: flex-start; flex-direction: column; }
 }
 
 .calculator-page {

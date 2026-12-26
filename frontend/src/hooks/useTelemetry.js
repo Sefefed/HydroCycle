@@ -21,6 +21,9 @@ export function useTelemetry(range = '5m', demoMode = false) {
     lastSeenAt: null,
     secondsSinceLastReading: null,
     thresholds: { lowPressureBar: 0.30 },
+    readingsLastHour: 0,
+    rejectedReadingsLastHour: 0,
+    deviceRestarts: 0,
   })
   const [serverConnection, setServerConnection] = useState('connecting')
   const [loading, setLoading] = useState(true)
@@ -68,8 +71,14 @@ export function useTelemetry(range = '5m', demoMode = false) {
       setLoading(false)
       setError(null)
       setServerConnection('connected')
+      const demoReadingTimes = []
       const generate = () => {
         const now = new Date()
+        const currentTime = now.getTime()
+        demoReadingTimes.push(currentTime)
+        while (demoReadingTimes.length && demoReadingTimes[0] < currentTime - 60 * 60 * 1000) {
+          demoReadingTimes.shift()
+        }
         const reading = {
           deviceId: 'IETP-G74-ESP32',
           flowRate: Number((18.2 + Math.sin(Date.now() / 9000) * 1.2 + Math.random() * 0.4).toFixed(1)),
@@ -87,6 +96,9 @@ export function useTelemetry(range = '5m', demoMode = false) {
           lastSeenAt: now.toISOString(),
           secondsSinceLastReading: 0,
           thresholds: { lowPressureBar: 0.30 },
+          readingsLastHour: demoReadingTimes.length,
+          rejectedReadingsLastHour: 0,
+          deviceRestarts: 0,
         })
       }
       generate()

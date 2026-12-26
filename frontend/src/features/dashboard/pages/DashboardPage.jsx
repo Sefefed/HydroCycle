@@ -8,6 +8,7 @@ import MetricCard from '../components/MetricCard.jsx'
 import FlowChart from '../components/FlowChart.jsx'
 import PressureChart from '../components/PressureChart.jsx'
 import DeviceInfo from '../components/DeviceInfo.jsx'
+import DeviceHealth from '../components/DeviceHealth.jsx'
 import DemoModeToggle from '../components/DemoModeToggle.jsx'
 import SimulatedBadge from '../components/SimulatedBadge.jsx'
 import ErrorState from '../components/ErrorState.jsx'
@@ -87,19 +88,7 @@ export default function DashboardPage() {
 
         <section className="dashboard-info-grid">
           <DeviceInfo latest={telemetry.latest} history={telemetry.history} />
-          <article className="info-card device-health-placeholder">
-            <details open>
-              <summary>
-                <span>Device health</span>
-                <span className="details-chevron">⌄</span>
-              </summary>
-              <dl>
-                <div><dt>Last seen</dt><dd>{telemetry.status.lastSeenAt ? new Date(telemetry.status.lastSeenAt).toLocaleString() : '—'}</dd></div>
-                <div><dt>Rejected readings</dt><dd>—</dd></div>
-                <div><dt>Restarts</dt><dd>—</dd></div>
-              </dl>
-            </details>
-          </article>
+          <DeviceHealth history={telemetry.history} status={telemetry.status} />
         </section>
 
         <footer className="dashboard-footer">

@@ -9,25 +9,27 @@ import { createTelemetryStore } from './services/telemetryStore.js'
 import { createTelemetryController } from './controllers/telemetryController.js'
 import { createTelemetryRoutes } from './routes/telemetryRoutes.js'
 import { createDeviceMonitor } from './services/deviceMonitor.js'
+import { RawTelemetryLog } from './services/rawTelemetryLog.js'
 import { registerTelemetrySocket } from './sockets/telemetrySocket.js'
 
-export function createApp({ store, io, now } = {}) {
+export function createApp({ store, io, now, deviceState = {}, config = env } = {}) {
   const app = express()
   const socketHub = io || { emit() {} }
   const resolvedStore = store
   if (!resolvedStore) throw new Error('A telemetry store is required')
 
-  const deviceState = { lastSeen: null }
+  const rawLog = new RawTelemetryLog()
   const controller = createTelemetryController({
-    env,
+    env: config,
     store: resolvedStore,
     io: socketHub,
     deviceState,
+    rawLog,
     now,
   })
 
   app.use(helmet())
-  app.use(cors({ origin: env.clientOrigin }))
+  app.use(cors({ origin: config.clientOrigin }))
   app.use(express.json({ limit: '32kb' }))
 
   app.get('/api/health', (_req, res) => {
@@ -37,7 +39,7 @@ export function createApp({ store, io, now } = {}) {
     })
   })
 
-  app.use('/api', createTelemetryRoutes({ env, controller }))
+  app.use('/api', createTelemetryRoutes({ env: config, controller, rawLog }))
 
   app.use((error, _req, res, _next) => {
     if (error.type === 'entity.too.large') {
@@ -49,17 +51,30 @@ export function createApp({ store, io, now } = {}) {
     return res.status(500).json({ ok: false, error: 'Internal server error' })
   })
 
-  return { app, io: socketHub, controller, deviceState }
+  return { app, io: socketHub, controller, deviceState, rawLog }
 }
 
 async function start() {
   const store = await createTelemetryStore(env.mongoUri)
+  const latest = await store.latest()
+  const currentTime = Date.now()
+  const recentReadings = await store.history({
+    from: currentTime - 60 * 60 * 1000,
+    to: currentTime,
+    limit: 2000,
+  })
+  const initialDeviceState = {
+    lastSeen: latest ? Date.parse(latest.receivedAt) : null,
+    lastUptimeSec: latest?.uptimeSec ?? null,
+    lastReading: latest,
+    readingTimes: recentReadings.map((reading) => Date.parse(reading.receivedAt)),
+  }
   const app = express()
   const server = http.createServer(app)
   const io = new SocketServer(server, {
     cors: { origin: env.clientOrigin, methods: ['GET', 'POST'] },
   })
-  const backend = createApp({ store, io })
+  const backend = createApp({ store, io, deviceState: initialDeviceState })
 
   app.use(backend.app)
 

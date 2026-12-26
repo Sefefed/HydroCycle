@@ -4,6 +4,7 @@ import './styles/base.css'
 
 const DashboardPage = lazy(() => import('./features/dashboard/pages/DashboardPage.jsx'))
 const CalculatorPage = lazy(() => import('./features/calculator/pages/CalculatorPage.jsx'))
+const DeveloperPage = lazy(() => import('./features/dashboard/pages/DeveloperPage.jsx'))
 
 function DropLogo() {
   return (
@@ -36,7 +37,9 @@ function PageTitle() {
   useEffect(() => {
     document.title = location.pathname === '/calculator'
       ? 'Calculator – Hydro-Cycling Monitor'
-      : 'Dashboard – Hydro-Cycling Monitor'
+      : location.pathname === '/dev'
+        ? 'Developer diagnostics – Hydro-Cycling Monitor'
+        : 'Dashboard – Hydro-Cycling Monitor'
   }, [location.pathname])
   return null
 }
@@ -74,6 +77,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<DashboardPlaceholder />} />
           <Route path="/calculator" element={<CalculatorPage />} />
+          <Route path="/dev" element={<DeveloperPage />} />
           <Route path="/dashboard" element={<Navigate to="/" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
